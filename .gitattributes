@@ -12,3 +12,5 @@ while current_number > 0:
         loop_count += 1
 print(f"Sequence: {number_list}")
 print(f"Steps: {loop_count}")
+
+h
