@@ -1,16 +1,32 @@
 current_number = int(input("Enter starting number: "))
+original_number = current_number
 loop_count = 0
 number_list = [current_number]
 
-while current_number > 0:
+while current_number != 1:
     if current_number % 2 == 1:
-        current_number = (current_number *3) + 1
-        number_list.append[current_number]
-        loop_count += 1
-    if current_number % 2 == 0:
-        current_number= current_number // 2
-        loop_count += 1
+        current_number = (current_number * 3) + 1
+    else:
+        current_number = current_number // 2
+    number_list.append(current_number)
+    loop_count += 1
+
+prime_number = True
+first_divisor = None
+
+if original_number <= 1:
+    prime_number = False
+else:
+    for divisor in range(2, original_number):
+        if original_number % divisor == 0:
+            prime_number = False
+            first_divisor = divisor
+            break
+
 print(f"Sequence: {number_list}")
 print(f"Steps: {loop_count}")
 
-h
+if prime_number:
+    print(f"{original_number} is prime")
+else:
+    print(f"{original_number} is not prime.(divisible by {first_divisor})")
